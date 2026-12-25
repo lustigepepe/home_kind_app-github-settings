@@ -1,0 +1,23 @@
+# Kopieren nach terraform.tfvars und anpassen
+
+github_owner   = "lustigepepe"
+repository     = "home_kind_app"
+prod_reviewers = ["lustigepepe"]
+
+# Exakt die Namen der Checks, wie sie im Pull Request angezeigt werden
+required_checks = [
+  "lint",
+  "format",
+  "trivy-deps",
+  "checkov",
+  "unit-tests",
+  "Codacy Static Code Analysis",
+]
+
+allow_admin_bypass = true
+
+actions_variables = {
+  IMAGE_NAME        = "ghcr.io/lustigepepe/home_kind_app"
+  STAGING_NAMESPACE = "staging"
+  PROD_NAMESPACE    = "prod"
+}
