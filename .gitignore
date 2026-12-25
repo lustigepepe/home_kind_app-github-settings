@@ -1,0 +1,4 @@
+infra/.arc-token
+infra/github/.terraform/
+infra/github/*.tfstate
+infra/github/*.tfstate.*
