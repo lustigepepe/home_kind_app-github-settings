@@ -18,19 +18,19 @@ Von Hand auf dem Mac, **nicht** aus der Pipeline:
 
 ```bash
 # (source ../.arc-token && terraform apply)
-terraform init
 cd /github
-GITHUB_TOKEN=$(cat ../.arc-token) terraform plan
-GITHUB_TOKEN=$(cat ../.arc-token) terraform apply)
+terraform init
+GITHUB_TOKEN=$(cat ../.arc-token) terraform plan -out=tfplan
+GITHUB_TOKEN=$(cat ../.arc-token) terraform apply tfplan
 ```
 
 ## In die .gitignore des Repos
 
 ```
-**/infra/github/.terraform/
-**/infra/github/*.tfstate
-**/infra/github/*.tfstate.*
-**/infra/github/terraform.tfvars
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
 ```
 
 `.terraform.lock.hcl` dagegen committen.
